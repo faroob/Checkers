@@ -80,12 +80,14 @@ def change_turn():
     global turn, jump_possible
     turn = 1 - turn
     team_checkers = team0_checkers if turn == 0 else team1_checkers
-    print(turn)
+    #print(turn)
     jump_possible = False
     for jump_checker in team_checkers:
-        if jump_checker.check_jump(jump_checker.coordinates[0] + 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod) or jump_checker.check_jump(jump_checker.coordinates[0] - 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod):
-            jump_possible = True
-            print(jump_checker.check_jump(jump_checker.coordinates[0] + 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod) or jump_checker.check_jump(jump_checker.coordinates[0] - 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod))
+        if (jump_checker.check_move(jump_checker.coordinates[0] + 1, jump_checker.coordinates[1] + 1 * jump_checker.y_mod) == False) or (jump_checker.check_move(jump_checker.coordinates[0] - 1, jump_checker.coordinates[1] + 1 * jump_checker.y_mod) == False):
+            if (jump_checker.check_jump(jump_checker.coordinates[0] + 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod)) or (jump_checker.check_jump(jump_checker.coordinates[0] - 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod)):
+                jump_possible = True
+                print(jump_checker.id)
+
 
 
 
@@ -124,6 +126,7 @@ class Checker():
         distance = ((mouse_pos[0] - self.abs_coords[0]) ** 2 + (mouse_pos[1] - self.abs_coords[1]) ** 2) ** 0.5
         if distance <= self.radius:
             self.show_moves()
+            print("clicked:", self.id)
             return True
         global checker_clicked
         return checker_clicked
@@ -152,7 +155,9 @@ class Checker():
         for checker in all_checkers:
             if checker.coordinates[0] == x and checker.coordinates[1] == y:
                 return False
-            if checker.coordinates[0] == self.coordinates[0] + (x - self.coordinates[0]) * .5 and checker.coordinates[1] == self.coordinates[1] + (x - self.coordinates[1]) * .5 and checker.team == self.team:
+            if checker.coordinates[0] == self.coordinates[0] + (x - self.coordinates[0]) * .5 and checker.coordinates[1] == self.coordinates[1] + (y - self.coordinates[1]) * .5 and checker.team == self.team:
+                return False
+            if x < 0 or x > 8 or y < 0 or y > 8:
                 return False
         return True
 
