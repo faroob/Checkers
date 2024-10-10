@@ -78,25 +78,26 @@ class Highlight:
 
 def change_turn():
     global turn, jump_possible
+    jump_possible = False
     turn = 1 - turn
     team_checkers = team0_checkers if turn == 0 else team1_checkers
-    #print(turn)
+    print(turn)
     jump_possible = False
     for jump_checker in team_checkers:
-        if (jump_checker.check_move(jump_checker.coordinates[0] + 1, jump_checker.coordinates[1] + 1 * jump_checker.y_mod) == False) or (jump_checker.check_move(jump_checker.coordinates[0] - 1, jump_checker.coordinates[1] + 1 * jump_checker.y_mod) == False):
-            if (jump_checker.check_jump(jump_checker.coordinates[0] + 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod)) or (jump_checker.check_jump(jump_checker.coordinates[0] - 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod)):
-                jump_possible = True
-                print(jump_checker.id)
-
-
-
-
+        if jump_checker.check_move(jump_checker.coordinates[0] + 1, jump_checker.coordinates[1] + 1 * jump_checker.y_mod) == False and jump_checker.check_jump(jump_checker.coordinates[0] + 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod):
+            jump_possible = True
+            #print(jump_checker.id)
+        if jump_checker.check_move(jump_checker.coordinates[0] - 1, jump_checker.coordinates[1] + 1 * jump_checker.y_mod) == False and jump_checker.check_jump(jump_checker.coordinates[0] - 2, jump_checker.coordinates[1] + 2 * jump_checker.y_mod):
+            jump_possible = True
+            #print(jump_checker.id)
 
 class Checker():
     def __init__(self, x, y, team, color, radius, board, id):
         self.abs_coords = [(x * SQUARE_SIZE + SQUARE_SIZE // 2), (y * SQUARE_SIZE + SQUARE_SIZE // 2)]
         self.coordinates = [x, y]
         self.radius = radius
+        self.can_jump = False
+        self.checker_to_jump = []
         self.team = team
         self.y_mod = -1 if self.team == 1 else 1
         self.color = color
@@ -126,18 +127,20 @@ class Checker():
         distance = ((mouse_pos[0] - self.abs_coords[0]) ** 2 + (mouse_pos[1] - self.abs_coords[1]) ** 2) ** 0.5
         if distance <= self.radius:
             self.show_moves()
-            print("clicked:", self.id)
+            #print("clicked:", self.id)
             return True
         global checker_clicked
         return checker_clicked
 
     def show_moves(self):
         highlight_surface.fill((255,255,255,0))
-        if self.check_move(self.coordinates[0] - 1, self.coordinates[1] + 1 * self.y_mod):
+        self.checker_to_jump = []
+        self.can_jump = 0
+        if self.check_move(self.coordinates[0] - 1, self.coordinates[1] + 1 * self.y_mod) and jump_possible == False:
             highlight[0] = Highlight(self.coordinates[0] - 1, self.coordinates[1] + 1 * self.y_mod, self.id)
         elif self.check_jump(self.coordinates[0] - 2, self.coordinates[1] + 2 * self.y_mod):
             highlight[0] = Highlight(self.coordinates[0] - 2, self.coordinates[1] + 2 * self.y_mod, self.id)
-        if self.check_move(self.coordinates[0] + 1, self.coordinates[1] + 1 * self.y_mod):
+        if self.check_move(self.coordinates[0] + 1, self.coordinates[1] + 1 * self.y_mod) and jump_possible == False:
             highlight[1] = Highlight(self.coordinates[0] + 1, self.coordinates[1] + 1 * self.y_mod, self.id)
         elif self.check_jump(self.coordinates[0] + 2, self.coordinates[1] + 2 * self.y_mod):
             highlight[1] = Highlight(self.coordinates[0] + 2, self.coordinates[1] + 2 * self.y_mod, self.id)
@@ -155,11 +158,17 @@ class Checker():
         for checker in all_checkers:
             if checker.coordinates[0] == x and checker.coordinates[1] == y:
                 return False
-            if checker.coordinates[0] == self.coordinates[0] + (x - self.coordinates[0]) * .5 and checker.coordinates[1] == self.coordinates[1] + (y - self.coordinates[1]) * .5 and checker.team == self.team:
-                return False
+            if checker.coordinates[0] == self.coordinates[0] + (x - self.coordinates[0]) * .5 and checker.coordinates[1] == self.coordinates[1] + (y - self.coordinates[1]) * .5:
+                if checker.team == self.team:
+                    return False
+                else:
+                    self.checker_to_jump.append(checker)
             if x < 0 or x > 8 or y < 0 or y > 8:
                 return False
-        return True
+        print(checker.coordinates[0] == self.coordinates[0] + (x - self.coordinates[0]) * .5 and checker.coordinates[1] == self.coordinates[1] + (y - self.coordinates[1]) * .5)
+        if self.checker_to_jump != False:
+            self.can_jump += 1
+            return True
 
 
 
