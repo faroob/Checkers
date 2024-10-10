@@ -75,6 +75,13 @@ class Highlight:
         global moves_highlighted
         moves_highlighted = True
 
+def remove_highlights():
+    global highlight
+    for highlight in highlight:
+        if highlight != None:
+            highlight.coordinates = [-1,-1]
+    highlight = [None for _ in range(4)]
+
 
 def change_turn():
     global turn, jump_possible
@@ -121,6 +128,9 @@ class Checker():
         self.abs_coords[0] = dx + SQUARE_SIZE // 2
         self.abs_coords[1] = dy + SQUARE_SIZE // 2
         self.draw_checker()
+        global moves_highlighted
+        moves_highlighted = False
+        #remove_highlights()
         change_turn()
 
     def is_clicked(self, mouse_pos):
@@ -140,10 +150,12 @@ class Checker():
             highlight[0] = Highlight(self.coordinates[0] - 1, self.coordinates[1] + 1 * self.y_mod, self.id)
         elif self.check_jump(self.coordinates[0] - 2, self.coordinates[1] + 2 * self.y_mod):
             highlight[0] = Highlight(self.coordinates[0] - 2, self.coordinates[1] + 2 * self.y_mod, self.id)
+            print(self.id)
         if self.check_move(self.coordinates[0] + 1, self.coordinates[1] + 1 * self.y_mod) and jump_possible == False:
             highlight[1] = Highlight(self.coordinates[0] + 1, self.coordinates[1] + 1 * self.y_mod, self.id)
         elif self.check_jump(self.coordinates[0] + 2, self.coordinates[1] + 2 * self.y_mod):
             highlight[1] = Highlight(self.coordinates[0] + 2, self.coordinates[1] + 2 * self.y_mod, self.id)
+            print(self.id)
 
     def check_coords(self):
         return self.coordinates
