@@ -49,7 +49,7 @@ class Board:
                 else:
                     square_color = color1
                     self.square = Square((j * (WINDOW_WIDTH // BOARD_SIZE)), (i * (WINDOW_HEIGHT // BOARD_SIZE)), SQUARE_SIZE, SQUARE_SIZE, square_color)
-                self.board[j][i] = self.square
+                self.board[j][i] = None
 
     def get_square(self, x, y):
         return self.board[x][y]
