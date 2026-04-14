@@ -1,8 +1,6 @@
-from tabnanny import check
 
 import pygame
 from pygame import gfxdraw
-
 
 pygame.init()
 
@@ -20,7 +18,6 @@ checker_surface = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
 highlight_surface = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
 
 running = True
-
 
 BOARD_SIZE = 8
 if BOARD_SIZE % 2 != 0:
@@ -45,19 +42,17 @@ checker_clicked = None
 
 class Board:
     def __init__(self, color1, color2):
-        self.board = [[None for _ in range(BOARD_SIZE)] for _ in range(BOARD_SIZE)]
         for i in range(BOARD_SIZE):
             for j in range(BOARD_SIZE):
                 if (j + i) % 2 == 0:
                     square_color = color2
                 else:
                     square_color = color1
-                self.square = Square((j * (WINDOW_WIDTH // BOARD_SIZE)), (i * (WINDOW_HEIGHT // BOARD_SIZE)), SQUARE_SIZE, SQUARE_SIZE, square_color)
+                    self.square = Square((j * (WINDOW_WIDTH // BOARD_SIZE)), (i * (WINDOW_HEIGHT // BOARD_SIZE)), SQUARE_SIZE, SQUARE_SIZE, square_color)
                 self.board[j][i] = self.square
 
     def get_square(self, x, y):
         return self.board[x][y]
-
 
 class Square:
     def __init__(self, x, y, width, height, color):
@@ -211,7 +206,7 @@ def draw_checkers(teams, rows_per_team, checkers_per_row, board, color1, color2)
 
 def init_game():
     board = Board((100, 100, 100), (50, 50, 50))
-    draw_checkers(2, (HALF_SIZE - 1), HALF_SIZE, board, (200, 50, 50), (0, 0, 0))
+    #draw_checkers(2, (HALF_SIZE - 1), HALF_SIZE, board, (200, 50, 50), (0, 0, 0))
 
 
 def find_checker(circle_center, radius, mouse_pos):
@@ -223,7 +218,7 @@ while running:
 
         if event.type == pygame.WINDOWEXPOSED:
             init_game()
-        if event.type == pygame.MOUSEBUTTONDOWN:
+        '''if event.type == pygame.MOUSEBUTTONDOWN:
             mouse_pos = event.pos
             if turn == 0:
                 for checker in team0_checkers:
@@ -250,4 +245,4 @@ while running:
         pygame.display.flip()
         if event.type == pygame.QUIT:
             pygame.quit()
-            running = False
+            running = False'''
